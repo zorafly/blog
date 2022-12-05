@@ -1,0 +1,21 @@
+[Unit]
+Description=Launch Flask Blog Server
+Requires=blog.socket
+After=network-online.target
+
+[Service]
+Type=notify
+ExecStart=/usr/bin/gunicorn blog-flask:aio --bind 127.0.0.1:31313 -w 2 -k aiohttp.GunicornWebWorker
+User=blog
+Group=blog
+RuntimeDirectory=gunicorn
+WorkingDirectory=/home/blog/blog
+ExecReload=/bin/kill -s HUP $MAINPID
+KillMode=mixed
+TimeoutStopSec=5
+PrivateTmp=true
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

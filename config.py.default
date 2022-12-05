@@ -1,0 +1,11 @@
+#!/usr/bin/env python
+
+db_url = "http://db"
+db_key = "dev"
+
+site_title = "Dev site"
+asset_url = "http://blog/assets"
+
+query_max_terms = 6
+
+api_key = "dev"
